@@ -16,13 +16,19 @@ build/
 
 # Env / secrets
 .env
-.env.*
+.env.local
+.env.*.local
+!.env.example
 *.key
 
 # SQLite databases (used by queue_store)
 *.db
 *.sqlite
 *.sqlite3
+
+# Данные и артефакты конкретных проектов, логи
+data/
+logs/
 
 # IDE
 .vscode/

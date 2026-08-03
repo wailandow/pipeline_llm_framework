@@ -1,0 +1,31 @@
+# config.yaml — структура конфигурации проекта.
+# Секреты сюда НЕ вписываются напрямую: используйте плейсхолдер
+# ${ИМЯ_ПЕРЕМЕННОЙ} — core/config.py развернёт его из .env/окружения
+# при загрузке (см. core/config.py и .env.example).
+
+logging:
+  level: INFO                # DEBUG | INFO | WARNING | ERROR
+  file: logs/pipeline.log    # можно убрать — тогда лог только в консоль
+
+# Пример секции для LLM-клиента с fallback (core/llm_client.py).
+# Для каждого нового проекта/узла добавляйте свой профиль под своим
+# ключом — core/config.py и core/llm_client.py менять не нужно.
+#
+# llm:
+#   example_profile:
+#     - label: primary
+#       base_url: https://api.openai.com/v1
+#       model: gpt-4.1
+#       api_key: ${EXAMPLE_PRIMARY_API_KEY}
+#     - label: fallback
+#       base_url: https://openrouter.ai/api/v1
+#       model: anthropic/claude-sonnet-5
+#       api_key: ${EXAMPLE_FALLBACK_API_KEY}
+
+# Пути для конкретных проектов (БД, каталоги с артефактами и т.п.)
+# заводите отдельной секцией на проект, например:
+#
+# paths:
+#   my_project:
+#     db_path: ./data/my_project.db
+#     output_dir: ./data/my_project_output

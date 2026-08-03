@@ -16,6 +16,9 @@ from .node_kinds import (
 )
 from .registry import NodeRegistry
 from .graph_builder import build_graph, EdgeSpec
+from .config import load as load_config
+from .logging_setup import setup_logging
+from .llm_client import LLMClient
 
 __all__ = [
     "BaseNodeState", "Item", "Event", "ItemStatus", "now_iso",
@@ -26,4 +29,5 @@ __all__ = [
     "rate_limiter_router_factory",
     "NodeRegistry",
     "build_graph", "EdgeSpec",
+    "load_config", "setup_logging", "LLMClient",
 ]
